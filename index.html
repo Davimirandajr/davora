@@ -4,164 +4,165 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DAVORA | Joalheria de Luxo</title>
-    
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
         :root {
-            --davora-cream: #FDFBF7;
-            --davora-gold: #C5A059;
-            --davora-dark: #1C1C1C;
+            --bg-creme: #F8F3ED; 
+            --gold-claro: #D4AF37;
         }
-        body { 
-            background-color: var(--davora-cream); 
-            font-family: 'Montserrat', sans-serif;
-            color: var(--davora-dark);
-            overflow-x: hidden;
-        }
-        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        body { background-color: var(--bg-creme); font-family: 'Montserrat', sans-serif; }
+        .serif { font-family: 'Playfair Display', serif; }
         
-        .gold-gradient {
-            background: linear-gradient(135deg, #D4AF37 0%, #C5A059 100%);
-        }
-        
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(197, 160, 89, 0.2);
+        /* Estilização da Logo para usar sua foto */
+        .logo-img {
+            height: 80px; /* Ajuste o tamanho aqui se precisar */
+            width: auto;
+            object-fit: contain;
         }
 
-        .product-card:hover img { transform: scale(1.05); }
-        .transition-soft { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-        
-        /* Botão Flutuante */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 100;
-            animation: pulse 2s infinite;
+        /* Moldura Dourada da Foto */
+        .gold-border-frame {
+            border: 2px solid #D4AF37;
+            padding: 8px;
+            position: relative;
+            background: white;
         }
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(197, 160, 89, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        .gold-border-frame::after {
+            content: "";
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-whats {
+            background: linear-gradient(135deg, #c5a059 0%, #d4af37 100%);
+            transition: 0.4s ease;
+        }
+        .btn-whats:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        .admin-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid #e5e7eb;
         }
     </style>
 </head>
-<body>
+<body class="overflow-x-hidden">
 
-    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gold/10">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-3xl tracking-[0.2em] font-light serif uppercase">Davora</div>
-            <div class="hidden md:flex space-x-8 text-[10px] uppercase tracking-widest font-semibold">
-                <a href="#home" class="hover:text-[#C5A059] transition">Início</a>
-                <a href="#colecoes" class="hover:text-[#C5A059] transition">Coleções</a>
-                <a href="#contato" class="hover:text-[#C5A059] transition">Atendimento</a>
-                <a href="#admin" class="border border-black px-4 py-1 hover:bg-black hover:text-white transition">Admin</a>
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            
+            <a href="#" class="flex items-center">
+                <img src="image/WhatsApp Image 2026-02-24 at 12.05.59.jpeg" alt="DAVORA Logo" class="logo-img">
+            </a>
+
+            <div class="hidden lg:flex space-x-10 text-[11px] uppercase tracking-[0.3em] font-bold">
+                <a href="#colecao" class="hover:text-amber-700">Coleções</a>
+                <a href="#" class="hover:text-amber-700">Anéis</a>
+                <a href="#" class="hover:text-amber-700">Brincos</a>
+                <a href="#admin" class="text-amber-600 underline">Painel Admin</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <span class="text-[10px] hidden md:block">ATENDIMENTO EXCLUSIVO</span>
+                <a href="https://wa.me/559899820444">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"></path></svg>
+                </a>
             </div>
         </div>
     </nav>
 
-    <header id="home" class="relative h-screen flex items-center justify-center text-center overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <div class="absolute inset-0 bg-[#FDFBF7]/40 z-10"></div>
-            <img src="https://images.unsplash.com/photo-1515562141207-7a18b5ce7142?auto=format&fit=crop&q=80" class="w-full h-full object-cover" alt="Banner Joias">
-        </div>
-        
-        <div class="relative z-20 px-4" data-aos="fade-up" data-aos-duration="1500">
-            <h1 class="text-6xl md:text-8xl mb-6 text-gray-900 leading-tight">Elegância que <br><span class="italic font-light">Encanta</span></h1>
-            <p class="text-lg tracking-[0.3em] uppercase mb-10 text-gray-600">Descubra sua peça DAVORA</p>
-            <a href="https://wa.me/559899820444" class="gold-gradient text-white px-12 py-5 rounded-full text-xs uppercase tracking-widest shadow-xl hover:shadow-2xl transition-soft">
-                Explorar Coleção
-            </a>
-        </div>
-    </header>
-
-    <section id="colecoes" class="py-24 px-6 max-w-7xl mx-auto">
-        <div class="text-center mb-16" data-aos="fade-up">
-            <h2 class="text-4xl mb-2 italic">Best Sellers</h2>
-            <div class="w-20 h-[1px] bg-[#C5A059] mx-auto"></div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <div class="product-card group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
-                <div class="overflow-hidden mb-4 bg-white p-8 border border-gray-100 shadow-sm transition-soft">
-                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80" class="w-full h-80 object-contain transition-soft" alt="Anel">
-                </div>
-                <h3 class="text-xl mb-1 serif">Anel Solitário Ouro 18k</h3>
-                <p class="text-[#C5A059] font-semibold mb-4 text-sm tracking-widest">R$ 2.490,00</p>
-                <a href="https://wa.me/559899820444?text=Olá! Tenho interesse no Anel Solitário" class="text-[10px] uppercase font-bold border-b border-black pb-1 hover:text-[#C5A059] hover:border-[#C5A059] transition">Comprar via WhatsApp</a>
-            </div>
-
-            <div class="product-card group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
-                <div class="overflow-hidden mb-4 bg-white p-8 border border-gray-100 shadow-sm transition-soft">
-                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80" class="w-full h-80 object-contain transition-soft" alt="Brincos">
-                </div>
-                <h3 class="text-xl mb-1 serif">Brincos Diamond Drop</h3>
-                <p class="text-[#C5A059] font-semibold mb-4 text-sm tracking-widest">R$ 1.850,00</p>
-                <a href="https://wa.me/559899820444?text=Olá! Tenho interesse nos Brincos Diamond" class="text-[10px] uppercase font-bold border-b border-black pb-1 hover:text-[#C5A059] hover:border-[#C5A059] transition">Comprar via WhatsApp</a>
-            </div>
-
-            <div class="product-card group cursor-pointer" data-aos="fade-up" data-aos-delay="300">
-                <div class="overflow-hidden mb-4 bg-white p-8 border border-gray-100 shadow-sm transition-soft">
-                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80" class="w-full h-80 object-contain transition-soft" alt="Colar">
-                </div>
-                <h3 class="text-xl mb-1 serif">Colar Infinito Pérola</h3>
-                <p class="text-[#C5A059] font-semibold mb-4 text-sm tracking-widest">R$ 3.200,00</p>
-                <a href="https://wa.me/559899820444?text=Olá! Tenho interesse no Colar Infinito" class="text-[10px] uppercase font-bold border-b border-black pb-1 hover:text-[#C5A059] hover:border-[#C5A059] transition">Comprar via WhatsApp</a>
-            </div>
+    <section class="h-[70vh] flex items-center justify-center text-center px-4">
+        <div data-aos="fade-up">
+            <h2 class="text-amber-700 text-xs tracking-[0.6em] uppercase mb-6 font-semibold italic">Alta Joalheria</h2>
+            <h1 class="serif text-5xl md:text-8xl mb-10 leading-tight">ELEGÂNCIA QUE <br> <span class="italic font-light">ENCANTA</span></h1>
+            <a href="#colecao" class="btn-whats text-white px-12 py-5 rounded-sm text-[10px] tracking-[0.3em] uppercase font-bold">Explorar Peças</a>
         </div>
     </section>
 
-    <section id="admin" class="py-20 bg-[#f4f1ea]">
-        <div class="max-w-5xl mx-auto px-6 shadow-2xl rounded-2xl overflow-hidden glass-panel" data-aos="zoom-in">
-            <div class="flex flex-col md:flex-row h-[500px]">
-                <div class="w-full md:w-64 bg-zinc-900 text-white p-8">
-                    <h4 class="text-xs uppercase tracking-widest opacity-50 mb-10">Admin Davora</h4>
-                    <nav class="space-y-6 text-sm">
-                        <p class="text-[#C5A059] font-bold">● Dashboard</p>
-                        <p class="hover:text-[#C5A059] cursor-pointer transition">Produtos</p>
-                        <p class="hover:text-[#C5A059] cursor-pointer transition">Leads WhatsApp</p>
-                        <p class="hover:text-[#C5A059] cursor-pointer transition">Configurações</p>
+    <section id="colecao" class="py-20 max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            
+            <div class="group" data-aos="fade-up">
+                <div class="gold-border-frame overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800" class="w-full h-[400px] object-cover group-hover:scale-110 transition duration-700">
+                </div>
+                <div class="mt-6 text-center">
+                    <h3 class="serif text-2xl italic">Anéis de Ouro</h3>
+                    <p class="text-[10px] tracking-widest text-gray-400 mt-2">VER CATÁLOGO</p>
+                </div>
+            </div>
+
+            <div class="group" data-aos="fade-up" data-aos-delay="200">
+                <div class="gold-border-frame overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800" class="w-full h-[400px] object-cover group-hover:scale-110 transition duration-700">
+                </div>
+                <div class="mt-6 text-center">
+                    <h3 class="serif text-2xl italic">Brincos Diamond</h3>
+                    <p class="text-[10px] tracking-widest text-gray-400 mt-2">MAIS VENDIDOS</p>
+                </div>
+            </div>
+
+            <div class="group" data-aos="fade-up" data-aos-delay="400">
+                <div class="gold-border-frame overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800" class="w-full h-[400px] object-cover group-hover:scale-110 transition duration-700">
+                </div>
+                <div class="mt-6 text-center">
+                    <h3 class="serif text-2xl italic">Colares Nobres</h3>
+                    <p class="text-[10px] tracking-widest text-gray-400 mt-2">EDIÇÃO LIMITADA</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <h2 class="serif text-4xl mb-6 italic">Gostou de alguma peça?</h2>
+            <p class="text-gray-500 mb-10 font-light">Nossas consultoras estão prontas para te atender e enviar fotos detalhadas via WhatsApp.</p>
+            <a href="https://wa.me/559899820444?text=Olá! Vim pelo site e gostaria de ver o catálogo completo." 
+               class="btn-whats text-white px-16 py-6 rounded-full text-[11px] font-bold tracking-[0.4em] uppercase shadow-2xl inline-block">
+               Chamar no WhatsApp
+            </a>
+            <p class="mt-6 text-sm font-semibold tracking-widest text-amber-700">+55 98 9982-0444</p>
+        </div>
+    </section>
+
+    <section id="admin" class="py-24 bg-[#F0ECE4]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="admin-glass rounded-3xl p-10 flex flex-col md:flex-row gap-10 items-start shadow-xl">
+                <div class="md:w-1/3">
+                    <h4 class="serif text-3xl mb-4 italic">Painel Admin</h4>
+                    <p class="text-xs text-gray-400 tracking-widest mb-8">CONTROLE DE LEADS E VENDAS</p>
+                    <nav class="space-y-4 text-xs font-bold uppercase tracking-widest">
+                        <div class="text-amber-600 border-l-2 border-amber-600 pl-4">Dashboard</div>
+                        <div class="opacity-40 pl-4 hover:opacity-100 cursor-pointer">Mensagens Recebidas</div>
+                        <div class="opacity-40 pl-4 hover:opacity-100 cursor-pointer">Editar Produtos</div>
                     </nav>
                 </div>
-                <div class="flex-1 p-10 overflow-y-auto">
-                    <h2 class="text-2xl mb-6">Relatório de Vendas</h2>
-                    <div class="grid grid-cols-2 gap-4 mb-8">
-                        <div class="bg-white p-4 rounded border border-gray-200">
-                            <p class="text-xs text-gray-500 uppercase">Cliques no WhatsApp</p>
-                            <p class="text-2xl font-bold">142</p>
-                        </div>
-                        <div class="bg-white p-4 rounded border border-gray-200">
-                            <p class="text-xs text-gray-500 uppercase">Visualizações</p>
-                            <p class="text-2xl font-bold">1.250</p>
-                        </div>
+                <div class="flex-1 grid grid-cols-2 gap-6 w-full">
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100">
+                        <p class="text-[10px] text-gray-400 uppercase font-bold mb-2">Interessados (WhatsApp)</p>
+                        <p class="text-4xl font-light italic">48</p>
                     </div>
-                    <p class="text-sm text-gray-400 italic font-light">*Esta é uma prévia do seu painel administrativo exclusivo.</p>
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100">
+                        <p class="text-[10px] text-gray-400 uppercase font-bold mb-2">Acessos à Vitrine</p>
+                        <p class="text-4xl font-light italic">1.450</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="py-12 border-t border-gray-200 text-center">
-        <div class="text-2xl serif mb-6 tracking-widest uppercase">Davora</div>
-        <p class="text-[10px] text-gray-400 tracking-[0.5em] uppercase">© 2026 Davora Joias Exclusivas</p>
+    <footer class="py-20 text-center">
+        <img src="logo.jpg" alt="Logo" class="h-16 mx-auto mb-6 opacity-60">
+        <p class="text-[10px] tracking-[0.6em] text-gray-400 uppercase">DAVORA - Joalheria de Luxo &copy; 2026</p>
     </footer>
 
-    <a href="https://wa.me/559899820444" target="_blank" class="whatsapp-float bg-white p-4 rounded-full shadow-2xl flex items-center justify-center">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="w-8 h-8" alt="WhatsApp">
-    </a>
-
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 1000,
-            once: true
-        });
-    </script>
+    <script>AOS.init();</script>
 </body>
 </html>
